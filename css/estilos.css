@@ -146,7 +146,7 @@ body.es-noche::before { background: var(--noche); }
 }
 .cuadro + .cuadro { margin-top: clamp(24px, 6vw, 80px); }
 .cuadro--inverso { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
-.cuadro--inverso .cuadro__marco { order: 2; }
+.cuadro--inverso .cuadro__marco, .cuadro--inverso > .bloqueado { order: 2; }
 .cuadro__marco {
   position: relative; display: block; justify-self: center; max-width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent), linear-gradient(transparent, #000 6%, #000 92%, transparent);
@@ -460,7 +460,7 @@ body.cambiando-vista main { animation: sube 1.3s cubic-bezier(.2,.7,.2,1) .85s b
 /* ---------- Móvil ---------- */
 @media (max-width: 820px) {
   .cuadro, .cuadro--inverso { grid-template-columns: minmax(0, 1fr); }
-  .cuadro--inverso .cuadro__marco { order: 0; }
+  .cuadro--inverso .cuadro__marco, .cuadro--inverso > .bloqueado { order: 0; }
   .cartela, .cuadro--inverso .cartela { justify-self: stretch; width: auto; }
   .tocadiscos, .sobre__rejilla, .album { grid-template-columns: minmax(0, 1fr); }
   .album__objeto { width: 76%; margin-right: 0; }
